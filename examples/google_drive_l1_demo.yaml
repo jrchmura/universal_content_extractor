@@ -1,0 +1,34 @@
+# Layer 1 Source Brain Demo - Google Drive Output
+# This config demonstrates L1 brain generation with Google Search crawl
+
+source_name: quicksuite-demo
+connector_mode: browser_session
+browser: chrome
+target_url: "https://www.google.com/search?q=pre-synthesized+intelligence"
+auth_method: none  # Uses existing authenticated Chrome session
+
+# Deep Crawl Configuration for Search Results
+crawl_mode: deep
+max_depth: 1  # Only crawl the organic result links
+stay_on_domain: false  # Search results point to external domains
+extract_links_by_type: organic_results  # Extract only organic search results
+max_pages: 10  # Extract first 10 organic search results
+concurrent_crawl: true  # Enable concurrent extraction (~15 seconds for 10 pages)
+max_concurrent: 3  # Extract 3 pages simultaneously
+
+# Extraction rules
+extraction_rules:
+  - type: css_selector
+    selector: "body"
+    extract: "text"
+
+# Output configuration - GOOGLE DRIVE
+tenant_id: demo-tenant-001
+layer_target: 1
+output_destination: google_drive
+output_path: Brains/L1/demo-tenant
+write_mode: versioned
+output_credentials: google_drive_oauth.json
+
+# Refresh cadence
+refresh_cadence: daily

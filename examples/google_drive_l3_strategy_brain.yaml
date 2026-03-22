@@ -1,0 +1,32 @@
+# Universal Content Extractor - Layer 3 Demo Configuration
+# This config synthesizes multiple Layer 2 Role Brains into a Layer 3 Strategic Brain
+
+# Source identification (used as strategy_domain for Layer 3)
+source_name: data-platform-strategy
+
+# Connector configuration (Layer 3 reads from L2 brains, not external sources)
+connector_mode: api
+target_url: synthesis://layer3
+auth_method: none
+
+# Extraction rules (placeholder for Layer 3)
+extraction_rules:
+  - type: synthesis
+    source_layer: 2
+    
+# Content refresh schedule
+refresh_cadence: weekly
+
+# Layer target (3 = Strategic Brain)
+layer_target: 3
+
+# Multi-tenant isolation
+tenant_id: demo-tenant-001
+
+# Output destination configuration
+output_destination: google_drive
+output_path: Brains/L3/demo-tenant
+write_mode: versioned
+
+# Google Drive credentials reference (OAuth2)
+output_credentials: google_drive_oauth

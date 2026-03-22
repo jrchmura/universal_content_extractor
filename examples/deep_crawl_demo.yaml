@@ -1,0 +1,31 @@
+# Deep Crawl Mode Example - Recursively crawl documentation site
+# This config demonstrates CAPABILITY 2: Deep Crawl Mode
+
+source_name: quicksuite-docs
+connector_mode: browser_session
+browser: chrome
+target_url: https://docs.quicksuite.ai
+auth_method: none  # Uses existing authenticated Chrome session
+
+# Deep Crawl Configuration
+crawl_mode: deep
+max_depth: 2  # Crawl 2 levels deep (start page + 1 level of links + 1 more level)
+stay_on_domain: true  # Only crawl docs.quicksuite.ai domain
+url_pattern_filter: "/docs/.*"  # Only crawl URLs matching /docs/* pattern
+
+# Extraction rules (applied to each captured page)
+extraction_rules:
+  - type: css_selector
+    selector: "main"
+    extract: "text"
+
+# Output configuration
+tenant_id: demo-tenant-001
+layer_target: 1
+output_destination: google_drive
+output_path: Brains/L1/demo-tenant/docs-crawl
+write_mode: versioned
+output_credentials: google_drive_oauth.json
+
+# Refresh cadence
+refresh_cadence: daily

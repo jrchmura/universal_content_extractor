@@ -1,0 +1,32 @@
+# Universal Content Extractor - Layer 2 Demo Configuration
+# This config synthesizes multiple Layer 1 Source Brains into a Layer 2 Role Brain
+
+# Source identification (used as role_name for Layer 2)
+source_name: data-engineer-role
+
+# Connector configuration (Layer 2 reads from L1 brains, not external sources)
+connector_mode: api
+target_url: synthesis://layer2
+auth_method: none
+
+# Extraction rules (placeholder for Layer 2)
+extraction_rules:
+  - type: synthesis
+    source_layer: 1
+    
+# Content refresh schedule
+refresh_cadence: daily
+
+# Layer target (2 = Role Brain)
+layer_target: 2
+
+# Multi-tenant isolation
+tenant_id: demo-tenant-001
+
+# Output destination configuration
+output_destination: google_drive
+output_path: Brains/L2/demo-tenant
+write_mode: versioned
+
+# Google Drive credentials reference (OAuth2)
+output_credentials: google_drive_oauth

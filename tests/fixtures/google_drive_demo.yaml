@@ -1,0 +1,29 @@
+# Google Drive Demo Configuration for Layer 1 Pipeline
+# This configuration demonstrates the complete L0→L1 transformation
+# with output to Google Drive in VERSIONED mode
+
+source_name: demo-api-source
+connector_mode: api
+target_url: https://api.example.com/data
+auth_method: token
+api_token: demo_token_12345
+
+extraction_rules:
+  - type: json_path
+    path: $.data.items
+  - type: field_extract
+    fields: [id, title, content, timestamp]
+
+tenant_id: demo-tenant-001
+layer_target: 1
+
+output_destination: google_drive
+output_path: /brains/L1/demo-tenant-001/
+write_mode: versioned
+
+output_credentials:
+  client_id: demo_client_id
+  client_secret: demo_client_secret
+  refresh_token: demo_refresh_token
+
+refresh_cadence: daily
